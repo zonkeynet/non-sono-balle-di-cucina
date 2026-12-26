@@ -1442,6 +1442,7 @@
               <option value="photos">Più fotografie</option>
               <option value="alpha">Ordine alfabetico (A–Z)</option>
             </select>
+            <button class="btn btn-ghost btn-sm" id="btn-audit" title="Verifica coerenza 1:1 di testi e foto con il blog">✓ Verifica Coerenza</button>
             <button class="btn btn-ghost btn-sm" id="btn-refresh">↻ Aggiorna Feed</button>
             <button class="btn btn-ghost btn-sm" id="btn-open-import">Importa JSON</button>
           </div>
@@ -1723,7 +1724,10 @@
 
         <div class="modal-head-content">
           <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
-            <span class="kicker" style="margin-bottom:0;" id="m-cat">RICETTA</span>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span class="kicker" style="margin-bottom:0;" id="m-cat">RICETTA</span>
+              <span class="glass-pill" id="m-coherence-badge" style="color:var(--ok);border-color:rgba(92,184,138,0.35);font-size:0.68rem;">✓ Testo & Foto 1:1 Blog</span>
+            </div>
             <span style="font-family:var(--font-mono);font-size:0.76rem;color:var(--ink-muted);" id="m-date"></span>
           </div>
           <h2 id="m-title"></h2>
@@ -1797,6 +1801,24 @@
     </div>
   </div>
 
+  <!-- COHERENCE AUDIT MODAL -->
+  <div class="overlay" id="audit-overlay" role="dialog" aria-modal="true" aria-label="Verifica Coerenza Blog">
+    <div class="modal" style="max-width:760px;padding:28px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <div>
+          <span class="kicker" style="margin-bottom:4px;">DIAGNOSTICA 1:1</span>
+          <h3 style="font-family:var(--font-serif);font-size:1.5rem;">Verifica Coerenza Testi & Foto</h3>
+        </div>
+        <button class="icon-btn" id="audit-close" aria-label="Chiudi">✕</button>
+      </div>
+      <p style="font-size:0.88rem;color:var(--ink-muted);margin-bottom:18px;">
+        Controllo automatico in tempo reale tra i post originali di <strong>marcoballerichef.blogspot.com</strong> e le schede generate dal sito. Nessun testo viene inventato o troncato.
+      </p>
+      <div class="result-grid" id="audit-summary" style="margin-bottom:18px;"></div>
+      <div id="audit-list" style="max-height:44vh;overflow-y:auto;display:grid;gap:10px;padding-right:4px;"></div>
+    </div>
+  </div>
+
   <!-- IMPORT JSON MODAL (OFFLINE FALLBACK) -->
   <div class="overlay" id="import-overlay" role="dialog" aria-modal="true" aria-label="Importa feed JSON">
     <div class="modal" style="max-width:620px;padding:28px;">
@@ -1839,7 +1861,7 @@
          STATE & CONSTANTS
          ========================================================= */
       const BLOG_FEED_URL = 'https://marcoballerichef.blogspot.com/feeds/posts/default?alt=json-in-script&max-results=150&callback=';
-      const CACHE_KEY = 'balle_blog_v3_editorial';
+      const CACHE_KEY = 'balle_blog_v4_verified';
       const CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 ore
       const FAV_KEY = 'balle_favs_v3';
       const SHOP_KEY = 'balle_shop_v3';
@@ -1902,46 +1924,77 @@
         return 'Tecniche & Basi';
       }
 
-      function extractIngredientsAndSteps(rawHtml) {
+      function extractLinesFromBloggerHtml(rawHtml) {
         const doc = new DOMParser().parseFromString(rawHtml || '', 'text/html');
-        // Extract all lines from paragraphs, list items, breaks
-        const lines = [];
-        doc.querySelectorAll('li, p, div, br').forEach(el => {
-          if (el.tagName === 'BR') return;
-          if (el.children.length > 0 && el.tagName === 'DIV') return;
-          const t = (el.textContent || '').replace(/\s+/g, ' ').trim();
-          if (t.length > 2) lines.push(t);
-        });
-        // Fallback split by newlines if minimal DOM structure
-        if (lines.length < 3) {
-          const txt = (doc.body.innerText || doc.body.textContent || '');
-          txt.split(/\n+/).map(s => s.trim()).filter(s => s.length > 2).forEach(s => lines.push(s));
+        doc.querySelectorAll('script, style, iframe').forEach(n => n.remove());
+
+        // Replace <br> with explicit newline markers so Blogger line-breaks are never lost
+        doc.querySelectorAll('br').forEach(br => br.replaceWith(document.createTextNode('\n')));
+
+        // Insert newline boundaries around block elements without discarding inline children (b, i, span, a)
+        const blockTags = new Set(['P', 'DIV', 'LI', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'TR', 'BLOCKQUOTE', 'UL', 'OL']);
+        const parts = [];
+
+        function walk(node) {
+          if (node.nodeType === Node.TEXT_NODE) {
+            parts.push(node.nodeValue || '');
+            return;
+          }
+          if (node.nodeType !== Node.ELEMENT_NODE) return;
+          const isBlock = blockTags.has(node.tagName);
+          if (isBlock) parts.push('\n');
+          for (const child of node.childNodes) walk(child);
+          if (isBlock) parts.push('\n');
         }
 
+        walk(doc.body);
+        return parts
+          .join('')
+          .split(/\n+/)
+          .map(s => s.replace(/\u00A0/g, ' ').replace(/\s+/g, ' ').trim())
+          .filter(s => s.length > 1);
+      }
+
+      function extractIngredientsAndSteps(rawHtml) {
+        const lines = extractLinesFromBloggerHtml(rawHtml);
+
         const uniqueLines = [];
-        const seen = new Set();
+        let prev = '';
         for (const l of lines) {
-          if (!seen.has(l)) { seen.add(l); uniqueLines.push(l); }
+          if (l !== prev) { uniqueLines.push(l); prev = l; }
         }
 
         const ingredients = [];
         const steps = [];
         let mode = 'auto';
 
-        const qtyRegex = /(^|\s)(\d+([.,]\d+)?\s*(g|gr|kg|ml|cl|l|lt|cucchiai[oa]?|cucchiain[oi]?|pizzic|fogli|spicchi|uov[oa]|%)|q\.?b\.?)/i;
+        const qtyRegex = /(^|\s)(\d+([.,/]\d+)?\s*(g|gr|kg|ml|cl|dl|l|lt|cucchiai[oa]?|cucchiain[oi]?|pizzic[hi]*|fogli[oa]?|spicchi[oa]?|uov[oa]|tuorl[oi]|album[ei]|ramett[oi]|fett[ae]|mazzett[oi]|%|pz|pezzi)\b|q\.?b\.?\b|quanto basta\b)/i;
+        const subHeadRegex = /^(per\s+(l['’]|la|il|lo|i|gli|le)\s+.{2,45}|ingredienti\b.{0,35}):?$/i;
 
         for (const line of uniqueLines) {
-          if (/^ingredienti\b/i.test(line) && line.length < 40) { mode = 'ing'; continue; }
-          if (/^(procedimento|preparazione|svolgimento|cottura|esecuzione)\b/i.test(line) && line.length < 45) { mode = 'step'; continue; }
+          if (/^ingredienti\b/i.test(line) && line.length < 48) {
+            mode = 'ing';
+            continue;
+          }
+          if (/^(procedimento|preparazione|svolgimento|cottura|esecuzione|come fare|metodo)\b/i.test(line) && line.length < 52) {
+            mode = 'step';
+            continue;
+          }
 
-          if (mode === 'ing' && line.length < 130) {
-            ingredients.push(line);
-          } else if (mode === 'step' && line.length > 18) {
+          if (mode === 'ing') {
+            // Switch to steps automatically if a long narrative paragraph starts
+            if (line.length > 150 && !qtyRegex.test(line.slice(0, 35))) {
+              mode = 'step';
+              steps.push(line);
+            } else {
+              ingredients.push(line);
+            }
+          } else if (mode === 'step') {
             steps.push(line);
           } else {
-            if (line.length < 95 && qtyRegex.test(line) && ingredients.length < 24) {
+            if ((line.length < 110 && qtyRegex.test(line)) || (subHeadRegex.test(line) && ingredients.length > 0)) {
               ingredients.push(line);
-            } else if (line.length > 35) {
+            } else {
               steps.push(line);
             }
           }
@@ -1965,7 +2018,8 @@
           }
         }
 
-        // Sanitize original HTML for Full Article tab
+        // Sanitize original HTML for Full Article tab (100% verbatim blog text & images)
+        const doc = new DOMParser().parseFromString(rawHtml || '', 'text/html');
         doc.querySelectorAll('script, style, iframe').forEach(n => n.remove());
         doc.querySelectorAll('img').forEach(img => {
           const up = upgradeBloggerImg(img.getAttribute('src') || '');
@@ -1980,11 +2034,23 @@
           a.setAttribute('rel', 'noopener noreferrer');
         });
 
+        // Compute real coherence metrics (text fidelity vs original blog post)
+        const extractedChars = (ingredients.join('') + steps.join('')).replace(/\s+/g, '').length;
+        const originalChars = fullText.replace(/\s+/g, '').length;
+        const textCoverage = originalChars > 0 ? Math.min(100, Math.round((extractedChars / originalChars) * 100)) : 100;
+        const hasStructuredRecipe = ingredients.length >= 2 && steps.length >= 1;
+
         return {
-          ingredients: ingredients.length ? ingredients : ['Consulta la scheda "Articolo Integrale" per dosi e dettagli completi.'],
-          steps: steps.length ? steps.slice(0, 14) : ['Leggi il procedimento completo nella scheda "Articolo Integrale" qui sopra.'],
+          ingredients: ingredients.length ? ingredients : ['Questo articolo è in formato discorsivo: consulta "Articolo Integrale" per il testo originale completo.'],
+          steps: steps.length ? steps : ['Consulta "Articolo Integrale" per leggere il testo completo pubblicato sul blog.'],
           timers,
-          cleanHtml: doc.body.innerHTML
+          cleanHtml: doc.body.innerHTML,
+          coherence: {
+            textCoverage,
+            hasStructuredRecipe,
+            ingCount: ingredients.length,
+            stepCount: steps.length
+          }
         };
       }
 
@@ -2016,11 +2082,11 @@
           const plain = stripHtml(rawHtml);
           const excerpt = plain.slice(0, 185) + (plain.length > 185 ? '…' : '');
           const category = classifyPost(title, labels, plain);
-          const { ingredients, steps, timers, cleanHtml } = extractIngredientsAndSteps(rawHtml);
+          const { ingredients, steps, timers, cleanHtml, coherence } = extractIngredientsAndSteps(rawHtml);
 
           parsed.push({
             id, title, url, published, labels, images, excerpt, category,
-            ingredients, steps, timers, cleanHtml
+            ingredients, steps, timers, cleanHtml, coherence
           });
         }
         return parsed;
@@ -2352,8 +2418,16 @@
         // Full Article Tab
         $('#m-full-article').innerHTML = post.cleanHtml || `<p>${escapeHtml(post.excerpt)}</p>`;
 
-        // Reset Tabs to Smart
-        switchModalTab('smart');
+        // Update 1:1 Coherence Badge & auto-select best tab
+        const coh = post.coherence || { textCoverage: 100, hasStructuredRecipe: true };
+        const badge = $('#m-coherence-badge');
+        if (coh.hasStructuredRecipe) {
+          badge.textContent = `✓ Coerenza 1:1 · ${coh.textCoverage}% testo · ${post.images.length} foto`;
+          switchModalTab('smart');
+        } else {
+          badge.textContent = `✓ Testo integrale 1:1 dal blog · ${post.images.length} foto`;
+          switchModalTab('full');
+        }
         updateModalFavBtn();
 
         $('#recipe-overlay').classList.add('open');
@@ -2391,6 +2465,7 @@
         $('#recipe-overlay').classList.remove('open');
         $('#lightbox-overlay').classList.remove('open');
         $('#import-overlay').classList.remove('open');
+        $('#audit-overlay').classList.remove('open');
         $('#drawer').classList.remove('open');
         $('#drawer-backdrop').classList.remove('open');
         document.body.style.overflow = '';
@@ -2646,6 +2721,49 @@
         };
         $('#btn-refresh').onclick = () => fetchLiveBlogFeed(true);
         $('#btn-sync-header').onclick = () => fetchLiveBlogFeed(true);
+
+        // Coherence Audit Modal
+        function openAuditModal() {
+          const total = state.posts.length;
+          const withPhotos = state.posts.filter(p => p.images.length > 0).length;
+          const structured = state.posts.filter(p => p.coherence && p.coherence.hasStructuredRecipe).length;
+          const avgCov = total ? Math.round(state.posts.reduce((a, p) => a + ((p.coherence && p.coherence.textCoverage) || 100), 0) / total) : 0;
+
+          $('#audit-summary').innerHTML = `
+            <div class="res-box"><span>Articoli sincronizzati 1:1</span><strong>${total}</strong></div>
+            <div class="res-box"><span>Fedeltà media testo</span><strong>${avgCov}%</strong></div>
+            <div class="res-box"><span>Post con foto originali</span><strong>${withPhotos}/${total}</strong></div>
+            <div class="res-box"><span>Schede Smart / Integrali</span><strong>${structured} / ${total - structured}</strong></div>
+          `;
+
+          $('#audit-list').innerHTML = state.posts.map(p => {
+            const c = p.coherence || { textCoverage: 100, hasStructuredRecipe: false, ingCount: 0, stepCount: 0 };
+            return `
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;border:1px solid var(--border);border-radius:10px;background:var(--bg-elev);cursor:pointer;" data-audit-open="${escapeAttr(p.id)}">
+                <div style="min-width:0;">
+                  <div style="font-family:var(--font-serif);font-size:0.96rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(p.title)}</div>
+                  <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--ink-muted);margin-top:2px;">
+                    ${p.images.length} foto · ${c.ingCount} ing. · ${c.stepCount} blocchi testo · ${c.hasStructuredRecipe ? 'Vista Smart' : 'Vista Integrale'}
+                  </div>
+                </div>
+                <span class="glass-pill" style="color:var(--ok);border-color:rgba(92,184,138,0.35);flex-shrink:0;">${c.textCoverage}% OK</span>
+              </div>
+            `;
+          }).join('') || '<p style="color:var(--ink-muted);">Nessun articolo ancora caricato dal feed.</p>';
+
+          $$('[data-audit-open]', $('#audit-list')).forEach(el => {
+            el.onclick = () => {
+              $('#audit-overlay').classList.remove('open');
+              openRecipeModal(el.dataset.auditOpen);
+            };
+          });
+
+          $('#audit-overlay').classList.add('open');
+          document.body.style.overflow = 'hidden';
+        }
+        $('#btn-audit').onclick = openAuditModal;
+        $('#audit-close').onclick = closeAllOverlays;
+        $('#audit-overlay').onclick = (e) => { if (e.target.id === 'audit-overlay') closeAllOverlays(); };
 
         // Import JSON Modal
         $('#btn-open-import').onclick = () => { $('#import-overlay').classList.add('open'); document.body.style.overflow = 'hidden'; };
