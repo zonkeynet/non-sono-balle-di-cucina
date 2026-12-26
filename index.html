@@ -1,0 +1,2772 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Non sono..BALLE di cucina — Marco Balleri | Diario Tecnico di Cucina</title>
+  <meta name="description" content="Non sono..BALLE di cucina di Marco Balleri: ricettario tecnico in diretta dal blog, lievitati ad alta idratazione, CBT, sferificazione inversa e scatti originali." />
+  <meta name="author" content="Marco Balleri" />
+  <meta name="theme-color" content="#09090B" />
+
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:site_name" content="Non sono..BALLE di cucina" />
+  <meta property="og:title" content="Non sono..BALLE di cucina — Marco Balleri" />
+  <meta property="og:description" content="Cucina tecnica senza fronzoli: ricette originali dal blog di Marco Balleri, scalatore porzioni, timer integrati e laboratorio di precisione." />
+  <meta property="og:url" content="https://marcoballerichef.blogspot.com/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Non sono..BALLE di cucina — Marco Balleri" />
+  <meta name="twitter:description" content="Ricettario editoriale live e laboratorio tecnico di Marco Balleri." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json" id="jsonld-base">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "name": "Marco Balleri",
+        "url": "https://marcoballerichef.blogspot.com/",
+        "jobTitle": "Chef & Ricercatore Gastronomico",
+        "description": "Autore del diario tecnico di cucina Non sono..BALLE di cucina."
+      },
+      {
+        "@type": "Blog",
+        "name": "Non sono..BALLE di cucina",
+        "url": "https://marcoballerichef.blogspot.com/",
+        "inLanguage": "it-IT",
+        "author": { "@type": "Person", "name": "Marco Balleri" }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* =========================================================
+       DESIGN SYSTEM — LUXURY EDITORIAL MONOGRAPH
+       ========================================================= */
+    :root {
+      --bg: #09090B;
+      --bg-elev: #111114;
+      --bg-card: #16161A;
+      --bg-glass: rgba(14, 14, 18, 0.78);
+      --border: rgba(255, 255, 255, 0.085);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --accent: #D48952;
+      --accent-soft: rgba(212, 137, 82, 0.14);
+      --champagne: #E8C39E;
+      --ink: #F4F0E8;
+      --ink-muted: #9E978E;
+      --ink-dim: #6C665F;
+      --ok: #5CB88A;
+      --warn: #E2A953;
+      --err: #E06C6C;
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      --bg: #F8F5F0;
+      --bg-elev: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-glass: rgba(248, 245, 240, 0.84);
+      --border: rgba(23, 21, 19, 0.09);
+      --border-strong: rgba(23, 21, 19, 0.18);
+      --accent: #A85D2C;
+      --accent-soft: rgba(168, 93, 44, 0.10);
+      --champagne: #7A4422;
+      --ink: #171513;
+      --ink-muted: #5C564F;
+      --ink-dim: #8A8278;
+      --shadow-lg: 0 20px 50px rgba(23, 21, 19, 0.10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background 0.35s var(--ease), color 0.35s var(--ease);
+    }
+
+    /* Subtle Film-Grain Overlay (2%) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.022;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* Reading Progress Bar */
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--champagne));
+      z-index: 1200;
+      transition: width 0.08s linear;
+    }
+
+    /* Container */
+    .wrap {
+      width: min(1240px, 100% - 40px);
+      margin-inline: auto;
+    }
+
+    /* =========================================================
+       FLOATING GLASSMORPHIC HEADER
+       ========================================================= */
+    .site-header {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1240px, calc(100% - 28px));
+      z-index: 900;
+      background: var(--bg-glass);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.22);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.95rem;
+    }
+    .brand em { color: var(--accent); font-style: italic; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+    .nav-links a {
+      position: relative;
+      transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width 0.28s var(--ease);
+    }
+    .nav-links a:hover::after { width: 100%; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sync-dot-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      background: transparent;
+      cursor: pointer;
+      transition: border-color 0.25s, color 0.25s;
+    }
+    .sync-dot-pill:hover { border-color: var(--accent); color: var(--ink); }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--warn);
+      flex-shrink: 0;
+    }
+    .dot.ok { background: var(--ok); box-shadow: 0 0 10px rgba(92, 184, 138, 0.65); }
+    .dot.err { background: var(--err); }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: transparent;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      position: relative;
+      transition: border-color 0.25s, background 0.25s, transform 0.2s;
+    }
+    .icon-btn:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); }
+    .badge-count {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #0B0B0D;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+    }
+
+    /* =========================================================
+       HERO — ASYMMETRIC MAGAZINE COVER
+       ========================================================= */
+    .hero {
+      padding: 132px 0 88px;
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .kicker::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--accent);
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.85rem, 5.4vw, 4.9rem);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      margin-bottom: 24px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .hero-lead {
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      max-width: 52ch;
+      margin-bottom: 34px;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 44px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.22s var(--ease), background 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--accent);
+      color: #0A0A0C;
+      box-shadow: 0 10px 28px rgba(212, 137, 82, 0.24);
+    }
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+    .btn-ghost:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-2px); }
+    .btn-sm { padding: 8px 15px; font-size: 0.8rem; }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      padding-top: 26px;
+      border-top: 1px solid var(--border);
+    }
+    .metric-val {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+    .metric-lbl {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* Hero Featured Dish Card (1:1 from live blog) */
+    .hero-showcase {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      aspect-ratio: 4 / 5;
+      box-shadow: var(--shadow-lg);
+      cursor: pointer;
+      group: showcase;
+    }
+    .hero-showcase img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.9s var(--ease);
+    }
+    .hero-showcase:hover img { transform: scale(1.04); }
+    .hero-showcase-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(9,9,11,0.10) 0%, rgba(9,9,11,0.18) 45%, rgba(9,9,11,0.92) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px;
+      color: #F4F0E8;
+    }
+    .hero-tag-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .glass-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(9, 9, 11, 0.62);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #F4F0E8;
+    }
+    .hero-caption-box {
+      background: rgba(14, 14, 18, 0.68);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+    .hero-caption-meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--champagne);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+    .hero-caption-title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      line-height: 1.22;
+      margin-bottom: 12px;
+    }
+    .hero-caption-link {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* =========================================================
+       SECTION HEADERS & REVEAL
+       ========================================================= */
+    section { padding: 84px 0; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 36px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-index {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+    .section-desc {
+      max-width: 48ch;
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    /* =========================================================
+       RICETTARIO — TOOLBAR & BENTO GRID
+       ========================================================= */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .search-box {
+      flex: 1 1 280px;
+      max-width: 420px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px 12px 42px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.25s;
+    }
+    .search-box input:focus { border-color: var(--accent); }
+    .search-box svg {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-dim);
+      pointer-events: none;
+    }
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .select-pill {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      font-size: 0.84rem;
+      outline: none;
+      cursor: pointer;
+    }
+    .select-pill:focus { border-color: var(--accent); }
+
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 30px;
+    }
+    .cat-pill {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.22s;
+    }
+    .cat-pill:hover { border-color: var(--accent); color: var(--ink); }
+    .cat-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0A0A0C;
+      font-weight: 600;
+    }
+    .cat-pill span {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      opacity: 0.8;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .recipe-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.35s var(--ease), border-color 0.3s, box-shadow 0.35s;
+    }
+    .recipe-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(212, 137, 82, 0.42);
+      box-shadow: var(--shadow-lg);
+    }
+    .recipe-card.featured {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+    }
+    .card-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--bg-elev);
+    }
+    .recipe-card.featured .card-media {
+      aspect-ratio: auto;
+      min-height: 320px;
+      height: 100%;
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease);
+    }
+    .recipe-card:hover .card-media img { transform: scale(1.05); }
+
+    .img-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: radial-gradient(circle at 30% 20%, rgba(212, 137, 82, 0.16), var(--bg-elev) 70%);
+      color: var(--ink-muted);
+      font-family: var(--font-serif);
+      font-style: italic;
+      padding: 20px;
+      text-align: center;
+    }
+    .img-fallback strong {
+      font-size: 2.1rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .card-badges {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+    }
+    .card-badges > * { pointer-events: auto; }
+    .fav-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(9, 9, 11, 0.62);
+      backdrop-filter: blur(8px);
+      color: #F4F0E8;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s, color 0.2s;
+    }
+    .fav-btn:hover { transform: scale(1.08); }
+    .fav-btn.active { background: var(--accent); color: #09090B; border-color: var(--accent); }
+
+    .card-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      line-height: 1.24;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+    .recipe-card.featured .card-title { font-size: 1.72rem; }
+    .card-excerpt {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    /* Skeleton Loader */
+    .skeleton {
+      background: linear-gradient(90deg, var(--bg-elev) 25%, rgba(255,255,255,0.05) 50%, var(--bg-elev) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite linear;
+      border-radius: var(--radius-md);
+      min-height: 360px;
+      border: 1px solid var(--border);
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .load-more-wrap {
+      text-align: center;
+      margin-top: 36px;
+    }
+
+    /* =========================================================
+       LABORATORIO TECNICO
+       ========================================================= */
+    .tech-cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 34px;
+    }
+    .tech-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .tech-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .tech-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .tech-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      margin-bottom: 8px;
+    }
+    .tech-card p { font-size: 0.86rem; color: var(--ink-muted); }
+    .tech-param {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--champagne);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .calc-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+    .calc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .calc-head h3 { font-family: var(--font-serif); font-size: 1.45rem; }
+    .calc-head p { font-size: 0.86rem; color: var(--ink-muted); margin-top: 4px; }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .preset-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .preset-btn:hover, .preset-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .field label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+    .field input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      font-family: var(--font-mono);
+      font-size: 0.94rem;
+      outline: none;
+    }
+    .field input:focus { border-color: var(--accent); }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .res-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+    .res-box span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+    .res-box strong {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+
+    /* =========================================================
+       GALLERIA SCATTI ORIGINALI (1:1 LINKED)
+       ========================================================= */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      cursor: pointer;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s var(--ease);
+    }
+    .gallery-item:hover img { transform: scale(1.07); }
+    .gallery-cap {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(9, 9, 11, 0.88) 100%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 14px;
+      color: #F4F0E8;
+    }
+    .gallery-item:hover .gallery-cap { opacity: 1; }
+    .gallery-cap strong { font-family: var(--font-serif); font-size: 0.98rem; line-height: 1.25; }
+    .gallery-cap span { font-family: var(--font-mono); font-size: 0.68rem; color: var(--champagne); margin-top: 4px; }
+
+    /* =========================================================
+       MANIFESTO MARCO BALLERI & COLLABORAZIONI
+       ========================================================= */
+    .manifesto-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 44px;
+      align-items: start;
+    }
+    .pull-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.55rem, 2.8vw, 2.25rem);
+      line-height: 1.28;
+      color: var(--ink);
+      padding-left: 24px;
+      border-left: 2px solid var(--accent);
+      margin-bottom: 24px;
+    }
+    .pillars {
+      display: grid;
+      gap: 14px;
+    }
+    .pillar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+    .pillar h4 { font-family: var(--font-serif); font-size: 1.12rem; margin-bottom: 4px; color: var(--champagne); }
+    .pillar p { font-size: 0.88rem; color: var(--ink-muted); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .form-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+    }
+    .form-card h3 { font-family: var(--font-serif); font-size: 1.55rem; margin-bottom: 8px; }
+    .form-card p { font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 22px; }
+    .form-stack { display: grid; gap: 14px; }
+    .form-stack input, .form-stack textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .form-stack input:focus, .form-stack textarea:focus { border-color: var(--accent); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0 56px;
+      color: var(--ink-muted);
+      font-size: 0.86rem;
+    }
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* =========================================================
+       RECIPE MODAL (DUAL-VIEW) & LIGHTBOX & IMPORT MODAL
+       ========================================================= */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(5, 5, 7, 0.82);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .overlay.open { display: flex; }
+
+    .modal {
+      width: min(980px, 100%);
+      max-height: 92vh;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-scroll {
+      overflow-y: auto;
+      flex: 1;
+    }
+    .modal-hero {
+      position: relative;
+      height: 360px;
+      background: var(--bg-elev);
+      overflow: hidden;
+    }
+    .modal-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: zoom-in;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 5;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(9,9,11,0.72);
+      color: #F4F0E8;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .thumb-strip {
+      display: flex;
+      gap: 10px;
+      padding: 12px 24px;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .thumb-strip img {
+      width: 68px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    .thumb-strip img.active, .thumb-strip img:hover {
+      opacity: 1;
+      border-color: var(--accent);
+    }
+
+    .modal-head-content {
+      padding: 24px 28px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-head-content h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      line-height: 1.15;
+      margin: 8px 0 12px;
+    }
+
+    .utility-strip {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .scaler-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .scale-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+    .scale-btn.active { background: var(--accent); color: #09090B; border-color: var(--accent); font-weight: 600; }
+
+    .modal-tabs {
+      display: flex;
+      gap: 10px;
+      padding: 16px 28px 0;
+    }
+    .tab-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .modal-body { padding: 22px 28px 32px; }
+    .smart-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+    }
+    .ing-list { list-style: none; display: grid; gap: 10px; margin: 14px 0 18px; }
+    .ing-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .ing-item.checked { opacity: 0.5; text-decoration: line-through; }
+    .ing-item input { accent-color: var(--accent); margin-top: 4px; }
+
+    .step-list { list-style: none; display: grid; gap: 14px; margin-top: 14px; }
+    .step-item {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 12px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      font-size: 0.93rem;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      display: grid;
+      place-items: center;
+      font-weight: 600;
+    }
+
+    .timer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+    }
+    .timer-display {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-left: auto;
+    }
+
+    .original-article {
+      font-size: 0.96rem;
+      line-height: 1.8;
+      color: var(--ink);
+    }
+    .original-article p { margin-bottom: 14px; }
+    .original-article img {
+      border-radius: var(--radius-sm);
+      margin: 16px auto;
+      max-height: 460px;
+      object-fit: contain;
+    }
+
+    /* Lightbox */
+    .lightbox-box {
+      max-width: min(1040px, 95vw);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+    }
+    .lightbox-box img {
+      max-height: 76vh;
+      max-width: 100%;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: var(--shadow-lg);
+    }
+    .lightbox-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+      background: rgba(14,14,18,0.88);
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      color: #F4F0E8;
+    }
+
+    /* Slide-Over Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1050;
+      background: rgba(5,5,7,0.65);
+      backdrop-filter: blur(6px);
+      display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: min(420px, 100%);
+      z-index: 1060;
+      background: var(--bg);
+      border-left: 1px solid var(--border-strong);
+      transform: translateX(100%);
+      transition: transform 0.35s var(--ease);
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .drawer-body {
+      padding: 18px 22px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--bg-card);
+      color: var(--ink);
+      border: 1px solid var(--accent);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1300;
+      transition: opacity 0.25s, transform 0.25s var(--ease);
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-grid, .manifesto-grid, .calc-grid, .contact-grid { grid-template-columns: 1fr; }
+      .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .recipe-card.featured { grid-column: span 2; grid-template-columns: 1fr; }
+      .tech-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 680px) {
+      .bento-grid, .tech-cards, .smart-grid, .field-grid, .result-grid { grid-template-columns: 1fr; }
+      .recipe-card.featured { grid-column: span 1; }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero { padding-top: 106px; }
+      .sync-dot-pill span.sync-txt { display: none; }
+    }
+
+    /* Print Styles */
+    @media print {
+      body::before, .site-header, #reading-progress, main, footer, .drawer, .drawer-backdrop, #toast, .utility-strip, .modal-tabs, .modal-close, .thumb-strip {
+        display: none !important;
+      }
+      .overlay.open {
+        position: static;
+        background: #fff;
+        padding: 0;
+        display: block !important;
+      }
+      .modal {
+        max-height: none;
+        border: none;
+        box-shadow: none;
+        background: #fff;
+        color: #111;
+      }
+      .modal-hero { height: 240px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="reading-progress"></div>
+
+  <!-- FLOATING HEADER -->
+  <header class="site-header" role="banner">
+    <a href="#top" class="brand" aria-label="Non sono..BALLE di cucina">
+      <span class="brand-mark">B</span>
+      <span>Non sono..<em>BALLE</em> di cucina</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navigazione principale">
+      <a href="#ricettario">Ricettario</a>
+      <a href="#laboratorio">Laboratorio</a>
+      <a href="#galleria">Scatti Originali</a>
+      <a href="#manifesto">Marco Balleri</a>
+      <a href="#contatti">Collaborazioni</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="sync-dot-pill" id="btn-sync-header" title="Stato sincronizzazione live con marcoballerichef.blogspot.com">
+        <span class="dot" id="sync-dot"></span>
+        <span class="sync-txt" id="sync-label">Connessione…</span>
+      </button>
+      <button class="icon-btn" id="btn-theme" title="Cambia tema Chiaro/Scuro" aria-label="Cambia tema">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-drawer" title="Preferiti e Lista della Spesa" aria-label="Apri Preferiti e Lista della Spesa">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="badge-count" id="drawer-badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="kicker">Diario Tecnico di Cucina · Marco Balleri</div>
+          <h1>Non sono.. <em>BALLE</em> di cucina.</h1>
+          <p class="hero-lead">
+            Tecnica reale, temperature esatte e materia prima senza scorciatoie. Ogni ricetta e ogni scatto fotografico di questa piattaforma arrivano in diretta dal blog ufficiale di Marco Balleri, con coerenza rigorosa 1:1.
+          </p>
+          <div class="hero-ctas">
+            <a href="#ricettario" class="btn btn-primary">Esplora il Ricettario</a>
+            <a href="#laboratorio" class="btn btn-ghost">Laboratorio Tecnico</a>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <div class="metric-val" id="stat-recipes">—</div>
+              <div class="metric-lbl">Ricette Live</div>
+            </div>
+            <div>
+              <div class="metric-val" id="stat-photos">—</div>
+              <div class="metric-lbl">Scatti Originali</div>
+            </div>
+            <div>
+              <div class="metric-val">1:1</div>
+              <div class="metric-lbl">Coerenza Blog</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Featured Dish (Populated 1:1 from latest real blog post) -->
+        <article class="hero-showcase" id="hero-showcase" aria-label="Ultima ricetta dal blog">
+          <div class="img-fallback" id="hero-fallback">
+            <strong>MB</strong>
+            <span>Sincronizzazione dal blog in corso…</span>
+          </div>
+          <img id="hero-img" src="" alt="" referrerpolicy="no-referrer" style="display:none;" />
+          <div class="hero-showcase-overlay">
+            <div class="hero-tag-row">
+              <span class="glass-pill" id="hero-cat">IN EVIDENZA</span>
+              <span class="glass-pill" id="hero-photo-count">LIVE FEED</span>
+            </div>
+            <div class="hero-caption-box">
+              <div class="hero-caption-meta" id="hero-date">marcoballerichef.blogspot.com</div>
+              <h2 class="hero-caption-title" id="hero-title">Caricamento ultima ricetta originale…</h2>
+              <span class="hero-caption-link">Apri la scheda ricetta →</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- RICETTARIO BENTO -->
+    <section id="ricettario">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-index">01 · ARCHIVIO LIVE 1:1</div>
+            <h2 class="section-title">Il Ricettario</h2>
+          </div>
+          <p class="section-desc">
+            Ogni scheda è generata direttamente dagli articoli di <strong>marcoballerichef.blogspot.com</strong>: foto originali in alta risoluzione, ingredienti scalabili, timer automatici e testo integrale.
+          </p>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="search-input" placeholder="Cerca piatto, ingrediente o tecnica…" aria-label="Cerca ricette" />
+          </div>
+          <div class="toolbar-right">
+            <select id="sort-select" class="select-pill" aria-label="Ordina ricette">
+              <option value="recent">Più recenti</option>
+              <option value="photos">Più fotografie</option>
+              <option value="alpha">Ordine alfabetico (A–Z)</option>
+            </select>
+            <button class="btn btn-ghost btn-sm" id="btn-refresh">↻ Aggiorna Feed</button>
+            <button class="btn btn-ghost btn-sm" id="btn-open-import">Importa JSON</button>
+          </div>
+        </div>
+
+        <div class="cat-pills" id="cat-pills" role="tablist" aria-label="Categorie ricette"></div>
+
+        <div class="bento-grid" id="recipe-grid">
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+          <div class="skeleton"></div>
+        </div>
+
+        <div class="load-more-wrap" id="load-more-wrap" style="display:none;">
+          <button class="btn btn-ghost" id="btn-load-more">Carica altre ricette</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LABORATORIO TECNICO -->
+    <section id="laboratorio">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-index">02 · STRUMENTI DI PRECISIONE</div>
+            <h2 class="section-title">Laboratorio Tecnico</h2>
+          </div>
+          <p class="section-desc">
+            Dalla teoria alla bilancia di precisione: parametri di riferimento e calcolatori interattivi in tempo reale per dosare idrocolloidi e impasti ad alta idratazione.
+          </p>
+        </div>
+
+        <div class="tech-cards reveal">
+          <div class="tech-card">
+            <div class="tech-num">TECH / 01</div>
+            <h3>Cottura CBT (Sous-Vide)</h3>
+            <p>Controllo millimetrico della temperatura al cuore per denaturare le proteine preservando succhi, pigmenti e struttura.</p>
+            <div class="tech-param">54°C – 85°C · ±0.1°C</div>
+          </div>
+          <div class="tech-card">
+            <div class="tech-num">TECH / 02</div>
+            <h3>Sferificazione Inversa</h3>
+            <p>Gelificazione istantanea esterna tramite bagno di alginato di sodio su basi ricche di calcio o addizionate con lattato.</p>
+            <div class="tech-param">Ca-Lattato 2% · Alginato 0.5%</div>
+          </div>
+          <div class="tech-card">
+            <div class="tech-num">TECH / 03</div>
+            <h3>Oliocottura Controllata</h3>
+            <p>Immersione in olio extravergine a bassa temperatura per pesci e carni bianche dalla sfogliatura setosa e aromatica.</p>
+            <div class="tech-param">58°C – 68°C · EVO filtrato</div>
+          </div>
+          <div class="tech-card">
+            <div class="tech-num">TECH / 04</div>
+            <h3>Alta Idratazione</h3>
+            <p>Maturazioni a freddo controllate, autolisi e gestione della maglia glutinica per alveolature aperte e crosta sottile.</p>
+            <div class="tech-param">78% – 85% H₂O · 4°C / 24–48h</div>
+          </div>
+        </div>
+
+        <div class="calc-grid reveal">
+          <!-- Calcolatore 1: Sferificazione Inversa -->
+          <div class="calc-panel">
+            <div class="calc-head">
+              <div>
+                <h3>Sferificazione Inversa</h3>
+                <p>Calcola istantaneamente i grammi esatti per base liquida e bagno di alginato.</p>
+              </div>
+              <span class="glass-pill" style="color:var(--accent);border-color:var(--border);">0.01 g</span>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="sf-base">Base liquida (g)</label>
+                <input type="number" id="sf-base" value="250" min="10" max="5000" step="10" />
+              </div>
+              <div class="field">
+                <label for="sf-bath">Bagno acqua (g)</label>
+                <input type="number" id="sf-bath" value="1000" min="100" max="10000" step="50" />
+              </div>
+            </div>
+            <div class="result-grid">
+              <div class="res-box">
+                <span>Lattato di Calcio (2%)</span>
+                <strong id="sf-calcio">5.00 g</strong>
+              </div>
+              <div class="res-box">
+                <span>Gomma Xantana (0.15%)</span>
+                <strong id="sf-xantana">0.38 g</strong>
+              </div>
+              <div class="res-box">
+                <span>Alginato di Sodio (0.5%)</span>
+                <strong id="sf-alginato">5.00 g</strong>
+              </div>
+              <div class="res-box">
+                <span>Riposo bagno consigliato</span>
+                <strong>12–24 h</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Calcolatore 2: Baker's Percentage -->
+          <div class="calc-panel">
+            <div class="calc-head">
+              <div>
+                <h3>Baker's Percentage</h3>
+                <p>Bilanciamento professionale per impasti su base farina (100%).</p>
+              </div>
+              <span class="glass-pill" style="color:var(--accent);border-color:var(--border);">IMPASTI</span>
+            </div>
+            <div class="preset-row">
+              <button class="preset-btn active" data-preset="pala">Pala Romana 80%</button>
+              <button class="preset-btn" data-preset="pandoro">Pandoro Artigianale</button>
+              <button class="preset-btn" data-preset="focaccia">Focaccia Croccante</button>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="bk-flour">Farina totale (g)</label>
+                <input type="number" id="bk-flour" value="1000" min="100" max="20000" step="50" />
+              </div>
+              <div class="field">
+                <label for="bk-water">Idratazione (%)</label>
+                <input type="number" id="bk-water" value="80" min="40" max="110" step="1" />
+              </div>
+              <div class="field">
+                <label for="bk-yeast">Lievito (%)</label>
+                <input type="number" id="bk-yeast" value="0.7" min="0.1" max="30" step="0.1" />
+              </div>
+              <div class="field">
+                <label for="bk-salt">Sale (%) / Grassi (%)</label>
+                <div style="display:flex;gap:8px;">
+                  <input type="number" id="bk-salt" value="2.5" min="0" max="5" step="0.1" title="Sale %" />
+                  <input type="number" id="bk-fat" value="3" min="0" max="60" step="0.5" title="Grassi %" />
+                </div>
+              </div>
+            </div>
+            <div class="result-grid">
+              <div class="res-box">
+                <span>Acqua / Liquidi</span>
+                <strong id="bk-out-water">800 g</strong>
+              </div>
+              <div class="res-box">
+                <span>Lievito</span>
+                <strong id="bk-out-yeast">7.0 g</strong>
+              </div>
+              <div class="res-box">
+                <span>Sale / Grassi</span>
+                <strong id="bk-out-sf">25 g / 30 g</strong>
+              </div>
+              <div class="res-box">
+                <span>Peso impasto totale</span>
+                <strong id="bk-out-total">1862 g</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERIA SCATTI ORIGINALI -->
+    <section id="galleria">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-index">03 · ARCHIVIO FOTOGRAFICO</div>
+            <h2 class="section-title">Scatti Originali</h2>
+          </div>
+          <p class="section-desc">
+            Ogni fotografia proviene direttamente dagli articoli di Marco Balleri ed è collegata 1:1 alla propria scheda ricetta. Clicca su uno scatto per aprirlo a schermo intero.
+          </p>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- MANIFESTO -->
+    <section id="manifesto">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-index">04 · FILOSOFIA</div>
+            <h2 class="section-title">Marco Balleri</h2>
+          </div>
+          <p class="section-desc">
+            Un diario sincero nato per raccontare la cucina per quello che è davvero: chimica, esperienza, rispetto della materia prima e zero favole.
+          </p>
+        </div>
+
+        <div class="manifesto-grid reveal">
+          <div>
+            <blockquote class="pull-quote">
+              “In cucina non esistono segreti magici: esistono temperature corrette, tempi rispettati e il coraggio di chiamare le cose col loro nome.”
+            </blockquote>
+            <p style="color:var(--ink-muted);margin-bottom:18px;">
+              <strong>Non sono..BALLE di cucina</strong> raccoglie anni di prove sul campo, appunti tecnici, lievitati studiati al grammo e piatti della tradizione rivisitati con strumenti contemporanei. Niente stock photo, niente ricette copiate: solo cucina vissuta in prima persona.
+            </p>
+            <a href="https://marcoballerichef.blogspot.com/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+              Visita il Blog Originale su Blogspot ↗
+            </a>
+          </div>
+          <div class="pillars">
+            <div class="pillar">
+              <h4>I. Rigore Tecnico</h4>
+              <p>Percentuali da panificatore, temperature al cuore e spiegazione del perché accade ogni trasformazione in padella o in forno.</p>
+            </div>
+            <div class="pillar">
+              <h4>II. Autenticità Visiva</h4>
+              <p>Ogni immagine pubblicata è uno scatto reale della preparazione corrispondente, sincronizzato direttamente dall'archivio del blog.</p>
+            </div>
+            <div class="pillar">
+              <h4>III. Condivisione Diretta</h4>
+              <p>Uno spazio pensato per cuochi, appassionati e curiosi che vogliono replicare risultati professionali anche nella cucina di casa.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLLABORAZIONI & NEWSLETTER -->
+    <section id="contatti">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="section-index">05 · CONTATTI</div>
+            <h2 class="section-title">Collaborazioni & Aggiornamenti</h2>
+          </div>
+          <p class="section-desc">
+            Consulenze tecniche, show-cooking, progetti editoriali o nuove ricette dal laboratorio.
+          </p>
+        </div>
+
+        <div class="contact-grid reveal">
+          <form class="form-card" id="collab-form" novalidate>
+            <h3>Proponi una Collaborazione</h3>
+            <p>Scrivi a Marco per eventi, consulenze ristorative o collaborazioni gastronomiche.</p>
+            <div class="form-stack">
+              <input type="text" id="cf-name" placeholder="Il tuo nome o azienda" required />
+              <input type="email" id="cf-email" placeholder="Email di contatto" required />
+              <textarea id="cf-msg" rows="4" placeholder="Racconta brevemente il progetto…" required></textarea>
+              <button type="submit" class="btn btn-primary">Invia Richiesta</button>
+            </div>
+          </form>
+
+          <form class="form-card" id="news-form" novalidate>
+            <h3>Appunti dal Laboratorio</h3>
+            <p>Ricevi una notifica quando escono nuove prove tecniche, schede lievitati e articoli sul blog.</p>
+            <div class="form-stack">
+              <input type="email" id="nf-email" placeholder="La tua email migliore" required />
+              <button type="submit" class="btn btn-ghost">Iscriviti agli Appunti</button>
+            </div>
+            <p style="font-size:0.78rem;color:var(--ink-dim);margin-top:16px;margin-bottom:0;">
+              Zero spam, zero tracciamento invasivo. Puoi disiscriverti in qualsiasi momento.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <div>
+        <strong style="font-family:var(--font-serif);color:var(--ink);">Non sono..BALLE di cucina</strong> · Marco Balleri
+      </div>
+      <div style="font-family:var(--font-mono);font-size:0.76rem;">
+        Feed live 1:1 · <a href="https://marcoballerichef.blogspot.com/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">marcoballerichef.blogspot.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- RECIPE MODAL (DUAL VIEW) -->
+  <div class="overlay" id="recipe-overlay" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <div class="modal">
+      <div class="modal-scroll" id="modal-scroll">
+        <div class="modal-hero">
+          <button class="modal-close" id="m-close" aria-label="Chiudi scheda">✕</button>
+          <img id="m-hero-img" src="" alt="" referrerpolicy="no-referrer" />
+        </div>
+        <div class="thumb-strip" id="m-thumbs" style="display:none;"></div>
+
+        <div class="modal-head-content">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+            <span class="kicker" style="margin-bottom:0;" id="m-cat">RICETTA</span>
+            <span style="font-family:var(--font-mono);font-size:0.76rem;color:var(--ink-muted);" id="m-date"></span>
+          </div>
+          <h2 id="m-title"></h2>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button class="btn btn-ghost btn-sm" id="m-fav">♡ Salva nei Preferiti</button>
+            <button class="btn btn-ghost btn-sm" id="m-print">Stampa Scheda</button>
+            <button class="btn btn-ghost btn-sm" id="m-copy">Copia Link</button>
+            <a class="btn btn-primary btn-sm" id="m-ext" href="#" target="_blank" rel="noopener noreferrer">Leggi su Blogspot ↗</a>
+          </div>
+        </div>
+
+        <div class="utility-strip">
+          <div class="scaler-group">
+            <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);margin-right:4px;">SCALA:</span>
+            <button class="scale-btn" data-scale="0.5">0.5x</button>
+            <button class="scale-btn active" data-scale="1">1x</button>
+            <button class="scale-btn" data-scale="1.5">1.5x</button>
+            <button class="scale-btn" data-scale="2">2x</button>
+            <button class="scale-btn" data-scale="3">3x</button>
+          </div>
+          <div id="m-timers-wrap" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;"></div>
+        </div>
+
+        <div class="modal-tabs">
+          <button class="tab-btn active" data-tab="smart">Scheda Ricetta Smart</button>
+          <button class="tab-btn" data-tab="full">Articolo Integrale</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="timer-bar" id="active-timer-bar" style="display:none;">
+            <span style="font-family:var(--font-mono);font-size:0.76rem;color:var(--ink-muted);" id="timer-name">Timer attivo</span>
+            <span class="timer-display" id="timer-clock">00:00</span>
+            <button class="btn btn-ghost btn-sm" id="timer-toggle">Pausa</button>
+            <button class="btn btn-ghost btn-sm" id="timer-stop">Reset</button>
+          </div>
+
+          <div id="tab-smart">
+            <div class="smart-grid">
+              <div>
+                <h3 style="font-family:var(--font-serif);font-size:1.3rem;">Ingredienti</h3>
+                <ul class="ing-list" id="m-ingredients"></ul>
+                <button class="btn btn-ghost btn-sm" id="m-add-shop">+ Aggiungi mancanti alla spesa</button>
+              </div>
+              <div>
+                <h3 style="font-family:var(--font-serif);font-size:1.3rem;">Procedimento</h3>
+                <ol class="step-list" id="m-steps"></ol>
+              </div>
+            </div>
+          </div>
+
+          <div id="tab-full" style="display:none;">
+            <div class="original-article" id="m-full-article"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="overlay" id="lightbox-overlay" role="dialog" aria-modal="true" aria-label="Anteprima fotografia">
+    <div class="lightbox-box">
+      <button class="modal-close" id="lb-close" aria-label="Chiudi lightbox">✕</button>
+      <img id="lb-img" src="" alt="" referrerpolicy="no-referrer" />
+      <div class="lightbox-bar">
+        <div>
+          <strong id="lb-title" style="font-family:var(--font-serif);font-size:1.1rem;display:block;"></strong>
+          <span id="lb-meta" style="font-family:var(--font-mono);font-size:0.74rem;color:var(--champagne);"></span>
+        </div>
+        <button class="btn btn-primary btn-sm" id="lb-open-recipe">Apri la Ricetta →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMPORT JSON MODAL (OFFLINE FALLBACK) -->
+  <div class="overlay" id="import-overlay" role="dialog" aria-modal="true" aria-label="Importa feed JSON">
+    <div class="modal" style="max-width:620px;padding:28px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 style="font-family:var(--font-serif);font-size:1.45rem;">Importa Feed Blogger (JSON)</h3>
+        <button class="icon-btn" id="imp-close" aria-label="Chiudi">✕</button>
+      </div>
+      <p style="font-size:0.88rem;color:var(--ink-muted);margin-bottom:14px;">
+        In caso di navigazione offline o blocchi di rete, incolla qui il JSON di <code>marcoballerichef.blogspot.com/feeds/posts/default?alt=json&max-results=150</code> per popolare immediatamente tutte le ricette 1:1.
+      </p>
+      <textarea id="imp-textarea" rows="8" style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--bg-elev);font-family:var(--font-mono);font-size:0.78rem;margin-bottom:14px;" placeholder='{"feed": {"entry": [...]}}'></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button class="btn btn-ghost btn-sm" id="imp-cancel">Annulla</button>
+        <button class="btn btn-primary btn-sm" id="imp-apply">Carica Ricette</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER DRAWER (PREFERITI & LISTA SPESA) -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Preferiti e Lista della Spesa">
+    <div class="drawer-head">
+      <h3 style="font-family:var(--font-serif);font-size:1.35rem;">Taccuino Personale</h3>
+      <button class="icon-btn" id="drawer-close" aria-label="Chiudi">✕</button>
+    </div>
+    <div style="display:flex;gap:8px;padding:12px 22px;border-bottom:1px solid var(--border);">
+      <button class="tab-btn active" data-dtab="favs">Preferiti</button>
+      <button class="tab-btn" data-dtab="shop">Lista Spesa</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =========================================================
+         STATE & CONSTANTS
+         ========================================================= */
+      const BLOG_FEED_URL = 'https://marcoballerichef.blogspot.com/feeds/posts/default?alt=json-in-script&max-results=150&callback=';
+      const CACHE_KEY = 'balle_blog_v3_editorial';
+      const CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 ore
+      const FAV_KEY = 'balle_favs_v3';
+      const SHOP_KEY = 'balle_shop_v3';
+      const THEME_KEY = 'balle_theme_v3';
+
+      const state = {
+        posts: [],
+        filtered: [],
+        category: 'Tutte',
+        search: '',
+        sort: 'recent',
+        visibleCount: 9,
+        activePost: null,
+        scale: 1,
+        drawerTab: 'favs',
+        favs: JSON.parse(localStorage.getItem(FAV_KEY) || '[]'),
+        shop: JSON.parse(localStorage.getItem(SHOP_KEY) || '[]'),
+        timer: { id: null, remaining: 0, paused: false, label: '' }
+      };
+
+      const $ = (sel, ctx = document) => ctx.querySelector(sel);
+      const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
+
+      function toast(msg) {
+        const el = $('#toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => el.classList.remove('show'), 2800);
+      }
+
+      /* =========================================================
+         URL UPGRADE & PARSING (1:1 COHERENCE)
+         ========================================================= */
+      function upgradeBloggerImg(url) {
+        if (!url || typeof url !== 'string') return '';
+        let clean = url.trim().replace(/^http:\/\//i, 'https://');
+        if (clean.startsWith('//')) clean = 'https:' + clean;
+        if (/blogger\.googleusercontent\.com|bp\.blogspot\.com|lh\d\.googleusercontent\.com/i.test(clean)) {
+          clean = clean
+            .replace(/\/s\d+(-[^/]+)?\//g, '/s1600/')
+            .replace(/\/w\d+-h\d+(-[^/]+)?\//g, '/s1600/')
+            .replace(/=s\d+(-[^&]+)?/g, '=s1600')
+            .replace(/=w\d+-h\d+(-[^&]+)?/g, '=s1600');
+        }
+        return clean;
+      }
+
+      function stripHtml(html) {
+        const doc = new DOMParser().parseFromString(html || '', 'text/html');
+        return (doc.body.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function classifyPost(title, labels, text) {
+        const hay = `${title} ${labels.join(' ')} ${text.slice(0, 350)}`.toLowerCase();
+        if (/pizza|pala|focaccia|pane|lievit|pandoro|panettone|brioche|impasto|biga|poolish|pinsa/.test(hay)) return 'Lievitati & Pizze';
+        if (/risott|pasta|gnocchi|tagliatell|spaghett|carbonara|amatriciana|ravioli|tortell|lasagn|minestr|zuppa|primo|primi/.test(hay)) return 'Primi & Risotti';
+        if (/dolc|torta|tiramis|crema|cioccolat|gelato|biscott|crostata|mousse|dessert|pasticcer|budino|cheesecake|semifreddo/.test(hay)) return 'Dolci & Pasticceria';
+        if (/pesce|polpo|baccal|tonno|gamber|calamar|mare|carne|manzo|maiale|pollo|anatra|filetto|brasato|arrost|tartare|secondo|secondi/.test(hay)) return 'Secondi & Mare';
+        return 'Tecniche & Basi';
+      }
+
+      function extractIngredientsAndSteps(rawHtml) {
+        const doc = new DOMParser().parseFromString(rawHtml || '', 'text/html');
+        // Extract all lines from paragraphs, list items, breaks
+        const lines = [];
+        doc.querySelectorAll('li, p, div, br').forEach(el => {
+          if (el.tagName === 'BR') return;
+          if (el.children.length > 0 && el.tagName === 'DIV') return;
+          const t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+          if (t.length > 2) lines.push(t);
+        });
+        // Fallback split by newlines if minimal DOM structure
+        if (lines.length < 3) {
+          const txt = (doc.body.innerText || doc.body.textContent || '');
+          txt.split(/\n+/).map(s => s.trim()).filter(s => s.length > 2).forEach(s => lines.push(s));
+        }
+
+        const uniqueLines = [];
+        const seen = new Set();
+        for (const l of lines) {
+          if (!seen.has(l)) { seen.add(l); uniqueLines.push(l); }
+        }
+
+        const ingredients = [];
+        const steps = [];
+        let mode = 'auto';
+
+        const qtyRegex = /(^|\s)(\d+([.,]\d+)?\s*(g|gr|kg|ml|cl|l|lt|cucchiai[oa]?|cucchiain[oi]?|pizzic|fogli|spicchi|uov[oa]|%)|q\.?b\.?)/i;
+
+        for (const line of uniqueLines) {
+          if (/^ingredienti\b/i.test(line) && line.length < 40) { mode = 'ing'; continue; }
+          if (/^(procedimento|preparazione|svolgimento|cottura|esecuzione)\b/i.test(line) && line.length < 45) { mode = 'step'; continue; }
+
+          if (mode === 'ing' && line.length < 130) {
+            ingredients.push(line);
+          } else if (mode === 'step' && line.length > 18) {
+            steps.push(line);
+          } else {
+            if (line.length < 95 && qtyRegex.test(line) && ingredients.length < 24) {
+              ingredients.push(line);
+            } else if (line.length > 35) {
+              steps.push(line);
+            }
+          }
+        }
+
+        // Detect timers in full text
+        const fullText = uniqueLines.join(' ');
+        const timers = [];
+        const seenTimers = new Set();
+        const tRe = /(\d+)\s*(ore|ora|h|minuti|minuto|min)\b/gi;
+        let m;
+        while ((m = tRe.exec(fullText)) !== null && timers.length < 6) {
+          const val = parseInt(m[1], 10);
+          const unit = m[2].toLowerCase();
+          if (val <= 0 || val > 720) continue;
+          const seconds = unit.startsWith('o') || unit === 'h' ? val * 3600 : val * 60;
+          const label = `${val} ${unit.startsWith('o') || unit === 'h' ? (val === 1 ? 'ora' : 'ore') : 'min'}`;
+          if (!seenTimers.has(label) && seconds <= 14400) {
+            seenTimers.add(label);
+            timers.push({ label, seconds });
+          }
+        }
+
+        // Sanitize original HTML for Full Article tab
+        doc.querySelectorAll('script, style, iframe').forEach(n => n.remove());
+        doc.querySelectorAll('img').forEach(img => {
+          const up = upgradeBloggerImg(img.getAttribute('src') || '');
+          img.setAttribute('src', up);
+          img.setAttribute('referrerpolicy', 'no-referrer');
+          img.setAttribute('loading', 'lazy');
+          img.removeAttribute('width');
+          img.removeAttribute('height');
+        });
+        doc.querySelectorAll('a').forEach(a => {
+          a.setAttribute('target', '_blank');
+          a.setAttribute('rel', 'noopener noreferrer');
+        });
+
+        return {
+          ingredients: ingredients.length ? ingredients : ['Consulta la scheda "Articolo Integrale" per dosi e dettagli completi.'],
+          steps: steps.length ? steps.slice(0, 14) : ['Leggi il procedimento completo nella scheda "Articolo Integrale" qui sopra.'],
+          timers,
+          cleanHtml: doc.body.innerHTML
+        };
+      }
+
+      function parseBloggerFeed(data) {
+        const entries = (data && data.feed && Array.isArray(data.feed.entry)) ? data.feed.entry : [];
+        const parsed = [];
+
+        for (const entry of entries) {
+          const title = (entry.title && entry.title.$t) ? entry.title.$t.trim() : 'Ricetta senza titolo';
+          const rawHtml = (entry.content && entry.content.$t) || (entry.summary && entry.summary.$t) || '';
+          const altLink = (entry.link || []).find(l => l.rel === 'alternate');
+          const url = altLink ? altLink.href : 'https://marcoballerichef.blogspot.com/';
+          const published = entry.published ? entry.published.$t : new Date().toISOString();
+          const labels = (entry.category || []).map(c => c.term).filter(Boolean);
+          const id = (entry.id && entry.id.$t) || url;
+
+          // Extract ALL original images strictly from THIS entry
+          const doc = new DOMParser().parseFromString(rawHtml, 'text/html');
+          const imgSet = new Set();
+          doc.querySelectorAll('img').forEach(img => {
+            const src = upgradeBloggerImg(img.getAttribute('src') || '');
+            if (src && !/icon|emoji|smilies|1x1|blank/i.test(src)) imgSet.add(src);
+          });
+          if (entry.media$thumbnail && entry.media$thumbnail.url) {
+            const thumb = upgradeBloggerImg(entry.media$thumbnail.url);
+            if (thumb) imgSet.add(thumb);
+          }
+          const images = [...imgSet];
+          const plain = stripHtml(rawHtml);
+          const excerpt = plain.slice(0, 185) + (plain.length > 185 ? '…' : '');
+          const category = classifyPost(title, labels, plain);
+          const { ingredients, steps, timers, cleanHtml } = extractIngredientsAndSteps(rawHtml);
+
+          parsed.push({
+            id, title, url, published, labels, images, excerpt, category,
+            ingredients, steps, timers, cleanHtml
+          });
+        }
+        return parsed;
+      }
+
+      /* =========================================================
+         JSONP LIVE FETCHER + LOCALSTORAGE CACHE
+         ========================================================= */
+      function setSyncStatus(mode, text) {
+        const dot = $('#sync-dot');
+        const lbl = $('#sync-label');
+        dot.className = 'dot ' + (mode === 'ok' ? 'ok' : mode === 'err' ? 'err' : '');
+        lbl.textContent = text;
+      }
+
+      function fetchLiveBlogFeed(force = false) {
+        if (!force) {
+          try {
+            const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+            if (cached && Array.isArray(cached.posts) && cached.posts.length && (Date.now() - cached.ts < CACHE_TTL_MS)) {
+              applyPosts(cached.posts, true);
+              return;
+            }
+          } catch (_) {}
+        }
+
+        setSyncStatus('loading', 'Sincronizzazione…');
+        const cbName = '__onBalleBlogFeed_' + Date.now();
+        let done = false;
+        const script = document.createElement('script');
+
+        const cleanup = () => {
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        };
+
+        const timer = setTimeout(() => {
+          if (done) return;
+          done = true;
+          cleanup();
+          setSyncStatus('err', 'Offline · Importa JSON');
+          renderOfflineState();
+          toast('Feed live non raggiungibile. Puoi usare "Importa JSON".');
+        }, 9000);
+
+        window[cbName] = (data) => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          cleanup();
+          const posts = parseBloggerFeed(data);
+          if (posts.length) {
+            try {
+              localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), posts }));
+            } catch (_) {}
+            applyPosts(posts, false);
+            toast(`Sincronizzate ${posts.length} ricette originali dal blog!`);
+          } else {
+            setSyncStatus('err', 'Nessun articolo');
+            renderOfflineState();
+          }
+        };
+
+        script.src = BLOG_FEED_URL + cbName;
+        script.async = true;
+        script.onerror = () => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          cleanup();
+          setSyncStatus('err', 'Offline · Importa JSON');
+          renderOfflineState();
+        };
+        document.head.appendChild(script);
+      }
+
+      function applyPosts(posts, fromCache) {
+        state.posts = posts;
+        const totalPhotos = posts.reduce((acc, p) => acc + p.images.length, 0);
+        $('#stat-recipes').textContent = posts.length;
+        $('#stat-photos').textContent = totalPhotos;
+        setSyncStatus('ok', `${posts.length} ricette · ${totalPhotos} foto${fromCache ? '' : ' live'}`);
+        renderHeroShowcase();
+        renderCategoryPills();
+        filterAndRenderRecipes();
+        renderGallery();
+      }
+
+      function renderOfflineState() {
+        if (state.posts.length) return;
+        $('#recipe-grid').innerHTML = `
+          <div style="grid-column:1/-1;text-align:center;padding:48px 24px;border:1px dashed var(--border-strong);border-radius:var(--radius-lg);">
+            <h3 style="font-family:var(--font-serif);font-size:1.5rem;margin-bottom:10px;">Connessione al blog bloccata o offline</h3>
+            <p style="color:var(--ink-muted);max-width:52ch;margin:0 auto 20px;">
+              Apri questo file con connessione internet attiva per sincronizzare in automatico le foto originali di <strong>marcoballerichef.blogspot.com</strong>, oppure clicca su <em>Importa JSON</em>.
+            </p>
+            <button class="btn btn-primary btn-sm" onclick="document.getElementById('btn-refresh').click()">Riprova Sincronizzazione</button>
+          </div>
+        `;
+      }
+
+      /* =========================================================
+         RENDERERS (STRICT 1:1)
+         ========================================================= */
+      function formatDateIT(iso) {
+        try {
+          return new Date(iso).toLocaleDateString('it-IT', { day: '2-digit', month: 'short', year: 'numeric' });
+        } catch (_) { return ''; }
+      }
+
+      function renderHeroShowcase() {
+        const featured = state.posts.find(p => p.images.length > 0) || state.posts[0];
+        if (!featured) return;
+        const img = $('#hero-img');
+        const fb = $('#hero-fallback');
+        if (featured.images[0]) {
+          img.src = featured.images[0];
+          img.alt = featured.title;
+          img.style.display = 'block';
+          fb.style.display = 'none';
+          img.onerror = () => { img.style.display = 'none'; fb.style.display = 'flex'; };
+        }
+        $('#hero-cat').textContent = featured.category.toUpperCase();
+        $('#hero-photo-count').textContent = `${featured.images.length} SCATT${featured.images.length === 1 ? 'O' : 'I'}`;
+        $('#hero-date').textContent = formatDateIT(featured.published);
+        $('#hero-title').textContent = featured.title;
+        $('#hero-showcase').onclick = () => openRecipeModal(featured.id);
+      }
+
+      function renderCategoryPills() {
+        const counts = { 'Tutte': state.posts.length };
+        state.posts.forEach(p => { counts[p.category] = (counts[p.category] || 0) + 1; });
+        const order = ['Tutte', 'Lievitati & Pizze', 'Primi & Risotti', 'Secondi & Mare', 'Dolci & Pasticceria', 'Tecniche & Basi'];
+        const wrap = $('#cat-pills');
+        wrap.innerHTML = order.filter(c => counts[c]).map(cat => `
+          <button class="cat-pill ${state.category === cat ? 'active' : ''}" data-cat="${cat}">
+            ${cat} <span>${counts[cat]}</span>
+          </button>
+        `).join('');
+        $$('.cat-pill', wrap).forEach(btn => {
+          btn.onclick = () => {
+            state.category = btn.dataset.cat;
+            state.visibleCount = 9;
+            renderCategoryPills();
+            filterAndRenderRecipes();
+          };
+        });
+      }
+
+      function filterAndRenderRecipes() {
+        const q = state.search.trim().toLowerCase();
+        let list = state.posts.filter(p => {
+          const catOk = state.category === 'Tutte' || p.category === state.category;
+          const qOk = !q || p.title.toLowerCase().includes(q) || p.excerpt.toLowerCase().includes(q) || p.labels.some(l => l.toLowerCase().includes(q));
+          return catOk && qOk;
+        });
+
+        if (state.sort === 'photos') list.sort((a, b) => b.images.length - a.images.length);
+        else if (state.sort === 'alpha') list.sort((a, b) => a.title.localeCompare(b.title, 'it'));
+        else list.sort((a, b) => new Date(b.published) - new Date(a.published));
+
+        state.filtered = list;
+        const slice = list.slice(0, state.visibleCount);
+        const grid = $('#recipe-grid');
+
+        if (!slice.length) {
+          grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:44px;color:var(--ink-muted);">Nessuna ricetta trovata per i filtri selezionati.</div>`;
+          $('#load-more-wrap').style.display = 'none';
+          return;
+        }
+
+        grid.innerHTML = slice.map((p, idx) => {
+          const isFav = state.favs.includes(p.id);
+          const featuredClass = (idx === 0 && slice.length > 2) ? ' featured' : '';
+          const mediaHtml = p.images[0]
+            ? `<img src="${p.images[0]}" alt="${escapeAttr(p.title)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.outerHTML='<div class=img-fallback><strong>MB</strong><span>${escapeAttr(p.category)}</span></div>'" />`
+            : `<div class="img-fallback"><strong>MB</strong><span>${escapeAttr(p.category)}</span></div>`;
+
+          return `
+            <article class="recipe-card${featuredClass}" data-id="${escapeAttr(p.id)}">
+              <div class="card-media">
+                ${mediaHtml}
+                <div class="card-badges">
+                  <span class="glass-pill">${p.images.length} foto</span>
+                  <button class="fav-btn ${isFav ? 'active' : ''}" data-fav="${escapeAttr(p.id)}" aria-label="Salva nei preferiti">${isFav ? '♥' : '♡'}</button>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span>${escapeHtml(p.category)}</span>
+                  <span style="color:var(--ink-dim);">${formatDateIT(p.published)}</span>
+                </div>
+                <h3 class="card-title">${escapeHtml(p.title)}</h3>
+                <p class="card-excerpt">${escapeHtml(p.excerpt)}</p>
+                <div class="card-footer">
+                  <span>${p.timers.length ? `⏱ ${p.timers[0].label}` : 'Scheda tecnica'}</span>
+                  <span style="color:var(--accent);">Apri →</span>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        $$('.recipe-card', grid).forEach(card => {
+          card.onclick = (e) => {
+            if (e.target.closest('.fav-btn')) return;
+            openRecipeModal(card.dataset.id);
+          };
+        });
+        $$('.fav-btn', grid).forEach(btn => {
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            toggleFav(btn.dataset.fav);
+          };
+        });
+
+        $('#load-more-wrap').style.display = list.length > state.visibleCount ? 'block' : 'none';
+      }
+
+      function renderGallery() {
+        const items = [];
+        for (const p of state.posts) {
+          for (const img of p.images.slice(0, 2)) {
+            items.push({ img, postId: p.id, title: p.title, category: p.category });
+            if (items.length >= 16) break;
+          }
+          if (items.length >= 16) break;
+        }
+        const grid = $('#gallery-grid');
+        if (!items.length) {
+          grid.innerHTML = `<div style="grid-column:1/-1;color:var(--ink-muted);">Le fotografie originali appariranno qui non appena il feed sarà sincronizzato.</div>`;
+          return;
+        }
+        grid.innerHTML = items.map((it, i) => `
+          <div class="gallery-item" data-gidx="${i}">
+            <img src="${it.img}" alt="${escapeAttr(it.title)}" referrerpolicy="no-referrer" loading="lazy" />
+            <div class="gallery-cap">
+              <strong>${escapeHtml(it.title)}</strong>
+              <span>${escapeHtml(it.category)}</span>
+            </div>
+          </div>
+        `).join('');
+        $$('.gallery-item', grid).forEach(el => {
+          el.onclick = () => {
+            const it = items[Number(el.dataset.gidx)];
+            openLightbox(it.img, it.title, it.category, it.postId);
+          };
+        });
+      }
+
+      /* =========================================================
+         RECIPE MODAL (SCALER + TIMERS + DUAL VIEW)
+         ========================================================= */
+      function scaleIngredientText(line, factor) {
+        if (factor === 1) return line;
+        return line.replace(/(\d+([.,]\d+)?)/g, (match) => {
+          const num = parseFloat(match.replace(',', '.'));
+          if (isNaN(num)) return match;
+          const scaled = num * factor;
+          const formatted = Number.isInteger(scaled) ? String(scaled) : scaled.toFixed(1).replace(/\.0$/, '');
+          return formatted.replace('.', ',');
+        });
+      }
+
+      function openRecipeModal(postId) {
+        const post = state.posts.find(p => p.id === postId);
+        if (!post) return;
+        state.activePost = post;
+        state.scale = 1;
+
+        $('#m-cat').textContent = post.category.toUpperCase();
+        $('#m-date').textContent = formatDateIT(post.published);
+        $('#m-title').textContent = post.title;
+        $('#m-ext').href = post.url;
+
+        // Hero photo + multi-photo strip (strictly from THIS post)
+        const heroImg = $('#m-hero-img');
+        heroImg.src = post.images[0] || '';
+        heroImg.alt = post.title;
+        heroImg.style.display = post.images[0] ? 'block' : 'none';
+        heroImg.onclick = () => {
+          if (heroImg.src) openLightbox(heroImg.src, post.title, post.category, post.id);
+        };
+
+        const strip = $('#m-thumbs');
+        if (post.images.length > 1) {
+          strip.style.display = 'flex';
+          strip.innerHTML = post.images.map((src, i) => `
+            <img src="${src}" alt="${escapeAttr(post.title)} foto ${i+1}" class="${i === 0 ? 'active' : ''}" referrerpolicy="no-referrer" />
+          `).join('');
+          $$('img', strip).forEach(im => {
+            im.onclick = () => {
+              heroImg.src = im.src;
+              $$('img', strip).forEach(x => x.classList.remove('active'));
+              im.classList.add('active');
+            };
+          });
+        } else {
+          strip.style.display = 'none';
+        }
+
+        // Scaler reset
+        $$('.scale-btn').forEach(b => b.classList.toggle('active', b.dataset.scale === '1'));
+        renderModalIngredients();
+
+        // Steps
+        $('#m-steps').innerHTML = post.steps.map((s, i) => `
+          <li class="step-item">
+            <span class="step-num">${String(i + 1).padStart(2, '0')}</span>
+            <span>${escapeHtml(s)}</span>
+          </li>
+        `).join('');
+
+        // Quick Timers
+        const tw = $('#m-timers-wrap');
+        if (post.timers.length) {
+          tw.innerHTML = `<span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-muted);">TIMER:</span>` +
+            post.timers.map((t, idx) => `<button class="preset-btn" data-tidx="${idx}">⏱ ${t.label}</button>`).join('');
+          $$('button', tw).forEach(b => {
+            b.onclick = () => {
+              const t = post.timers[Number(b.dataset.tidx)];
+              startTimer(t.seconds, `${post.title.slice(0, 24)}… (${t.label})`);
+            };
+          });
+        } else {
+          tw.innerHTML = '';
+        }
+
+        // Full Article Tab
+        $('#m-full-article').innerHTML = post.cleanHtml || `<p>${escapeHtml(post.excerpt)}</p>`;
+
+        // Reset Tabs to Smart
+        switchModalTab('smart');
+        updateModalFavBtn();
+
+        $('#recipe-overlay').classList.add('open');
+        $('#modal-scroll').scrollTop = 0;
+        document.body.style.overflow = 'hidden';
+      }
+
+      function renderModalIngredients() {
+        if (!state.activePost) return;
+        const ul = $('#m-ingredients');
+        ul.innerHTML = state.activePost.ingredients.map((ing, i) => `
+          <li class="ing-item" data-idx="${i}">
+            <input type="checkbox" id="ing-chk-${i}" />
+            <label for="ing-chk-${i}" style="cursor:pointer;flex:1;">${escapeHtml(scaleIngredientText(ing, state.scale))}</label>
+          </li>
+        `).join('');
+        $$('.ing-item input', ul).forEach(chk => {
+          chk.onchange = () => chk.closest('.ing-item').classList.toggle('checked', chk.checked);
+        });
+      }
+
+      function switchModalTab(tab) {
+        $$('.modal-tabs .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+        $('#tab-smart').style.display = tab === 'smart' ? 'block' : 'none';
+        $('#tab-full').style.display = tab === 'full' ? 'block' : 'none';
+      }
+
+      function updateModalFavBtn() {
+        if (!state.activePost) return;
+        const isFav = state.favs.includes(state.activePost.id);
+        $('#m-fav').textContent = isFav ? '♥ Nei Preferiti' : '♡ Salva nei Preferiti';
+      }
+
+      function closeAllOverlays() {
+        $('#recipe-overlay').classList.remove('open');
+        $('#lightbox-overlay').classList.remove('open');
+        $('#import-overlay').classList.remove('open');
+        $('#drawer').classList.remove('open');
+        $('#drawer-backdrop').classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      /* =========================================================
+         WEB AUDIO KITCHEN TIMER
+         ========================================================= */
+      function playChime() {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          [523.25, 659.25, 783.99].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.18);
+            gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + i * 0.18 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.18 + 0.6);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + i * 0.18);
+            osc.stop(ctx.currentTime + i * 0.18 + 0.65);
+          });
+        } catch (_) {}
+      }
+
+      function formatClock(sec) {
+        const h = Math.floor(sec / 3600);
+        const m = Math.floor((sec % 3600) / 60);
+        const s = sec % 60;
+        const pad = n => String(n).padStart(2, '0');
+        return h > 0 ? `${pad(h)}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+      }
+
+      function startTimer(seconds, label) {
+        clearInterval(state.timer.id);
+        state.timer = { id: null, remaining: seconds, paused: false, label };
+        $('#active-timer-bar').style.display = 'flex';
+        $('#timer-name').textContent = label;
+        $('#timer-clock').textContent = formatClock(seconds);
+        $('#timer-toggle').textContent = 'Pausa';
+
+        state.timer.id = setInterval(() => {
+          if (state.timer.paused) return;
+          state.timer.remaining -= 1;
+          $('#timer-clock').textContent = formatClock(Math.max(0, state.timer.remaining));
+          if (state.timer.remaining <= 0) {
+            clearInterval(state.timer.id);
+            playChime();
+            toast(`⏰ Timer completato: ${state.timer.label}`);
+          }
+        }, 1000);
+        toast(`Timer avviato: ${label}`);
+      }
+
+      /* =========================================================
+         LIGHTBOX
+         ========================================================= */
+      function openLightbox(src, title, meta, postId) {
+        $('#lb-img').src = src;
+        $('#lb-img').alt = title;
+        $('#lb-title').textContent = title;
+        $('#lb-meta').textContent = meta;
+        $('#lb-open-recipe').onclick = () => {
+          $('#lightbox-overlay').classList.remove('open');
+          openRecipeModal(postId);
+        };
+        $('#lightbox-overlay').classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      /* =========================================================
+         FAVORITES & SHOPPING LIST DRAWER
+         ========================================================= */
+      function saveStorage() {
+        localStorage.setItem(FAV_KEY, JSON.stringify(state.favs));
+        localStorage.setItem(SHOP_KEY, JSON.stringify(state.shop));
+        updateDrawerBadge();
+      }
+
+      function updateDrawerBadge() {
+        const uncheckedShop = state.shop.filter(i => !i.done).length;
+        $('#drawer-badge').textContent = state.favs.length + uncheckedShop;
+      }
+
+      function toggleFav(postId) {
+        const idx = state.favs.indexOf(postId);
+        if (idx >= 0) {
+          state.favs.splice(idx, 1);
+          toast('Rimossa dai preferiti');
+        } else {
+          state.favs.push(postId);
+          toast('Salvata nei preferiti ♥');
+        }
+        saveStorage();
+        filterAndRenderRecipes();
+        updateModalFavBtn();
+        renderDrawer();
+      }
+
+      function renderDrawer() {
+        const body = $('#drawer-body');
+        if (state.drawerTab === 'favs') {
+          const favPosts = state.posts.filter(p => state.favs.includes(p.id));
+          if (!favPosts.length) {
+            body.innerHTML = `<p style="color:var(--ink-muted);font-size:0.9rem;">Non hai ancora salvato ricette nei preferiti.</p>`;
+            return;
+          }
+          body.innerHTML = favPosts.map(p => `
+            <div style="display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--border);border-radius:12px;margin-bottom:10px;background:var(--bg-elev);cursor:pointer;" data-open="${escapeAttr(p.id)}">
+              ${p.images[0] ? `<img src="${p.images[0]}" referrerpolicy="no-referrer" style="width:54px;height:54px;object-fit:cover;border-radius:8px;flex-shrink:0;" />` : ''}
+              <div style="flex:1;min-width:0;">
+                <div style="font-family:var(--font-serif);font-size:0.98rem;line-height:1.25;">${escapeHtml(p.title)}</div>
+                <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--accent);margin-top:3px;">${escapeHtml(p.category)}</div>
+              </div>
+              <button class="icon-btn" data-rmfav="${escapeAttr(p.id)}" title="Rimuovi">✕</button>
+            </div>
+          `).join('');
+          $$('[data-open]', body).forEach(el => {
+            el.onclick = (e) => {
+              if (e.target.closest('[data-rmfav]')) return;
+              closeAllOverlays();
+              openRecipeModal(el.dataset.open);
+            };
+          });
+          $$('[data-rmfav]', body).forEach(btn => {
+            btn.onclick = (e) => { e.stopPropagation(); toggleFav(btn.dataset.rmfav); };
+          });
+        } else {
+          if (!state.shop.length) {
+            body.innerHTML = `<p style="color:var(--ink-muted);font-size:0.9rem;">La lista della spesa è vuota. Apri una ricetta e clicca su "+ Aggiungi mancanti alla spesa".</p>`;
+            return;
+          }
+          body.innerHTML = `
+            <div style="display:flex;gap:8px;margin-bottom:14px;">
+              <button class="btn btn-ghost btn-sm" id="shop-copy">Copia Lista</button>
+              <button class="btn btn-ghost btn-sm" id="shop-clear">Pulisci spuntati</button>
+            </div>
+            <ul class="ing-list">
+              ${state.shop.map((item, idx) => `
+                <li class="ing-item ${item.done ? 'checked' : ''}">
+                  <input type="checkbox" data-sidx="${idx}" ${item.done ? 'checked' : ''} />
+                  <span style="flex:1;">${escapeHtml(item.text)}</span>
+                </li>
+              `).join('')}
+            </ul>
+          `;
+          $$('[data-sidx]', body).forEach(chk => {
+            chk.onchange = () => {
+              state.shop[Number(chk.dataset.sidx)].done = chk.checked;
+              saveStorage();
+              renderDrawer();
+            };
+          });
+          $('#shop-copy').onclick = () => {
+            const txt = state.shop.filter(i => !i.done).map(i => `• ${i.text}`).join('\n');
+            navigator.clipboard?.writeText(txt || 'Lista vuota').then(() => toast('Lista della spesa copiata!'));
+          };
+          $('#shop-clear').onclick = () => {
+            state.shop = state.shop.filter(i => !i.done);
+            saveStorage();
+            renderDrawer();
+            toast('Elementi completati rimossi');
+          };
+        }
+      }
+
+      /* =========================================================
+         LABORATORY CALCULATORS
+         ========================================================= */
+      function calcSferificazione() {
+        const base = Math.max(0, parseFloat($('#sf-base').value) || 0);
+        const bath = Math.max(0, parseFloat($('#sf-bath').value) || 0);
+        $('#sf-calcio').textContent = `${(base * 0.02).toFixed(2)} g`;
+        $('#sf-xantana').textContent = `${(base * 0.0015).toFixed(2)} g`;
+        $('#sf-alginato').textContent = `${(bath * 0.005).toFixed(2)} g`;
+      }
+
+      function calcBakers() {
+        const flour = Math.max(0, parseFloat($('#bk-flour').value) || 0);
+        const waterP = Math.max(0, parseFloat($('#bk-water').value) || 0);
+        const yeastP = Math.max(0, parseFloat($('#bk-yeast').value) || 0);
+        const saltP = Math.max(0, parseFloat($('#bk-salt').value) || 0);
+        const fatP = Math.max(0, parseFloat($('#bk-fat').value) || 0);
+
+        const w = flour * (waterP / 100);
+        const y = flour * (yeastP / 100);
+        const s = flour * (saltP / 100);
+        const f = flour * (fatP / 100);
+        const tot = flour + w + y + s + f;
+
+        $('#bk-out-water').textContent = `${Math.round(w)} g`;
+        $('#bk-out-yeast').textContent = `${y.toFixed(1)} g`;
+        $('#bk-out-sf').textContent = `${s.toFixed(1)} g / ${Math.round(f)} g`;
+        $('#bk-out-total').textContent = `${Math.round(tot)} g`;
+      }
+
+      const BAKER_PRESETS = {
+        pala: { flour: 1000, water: 80, yeast: 0.7, salt: 2.5, fat: 3 },
+        pandoro: { flour: 1000, water: 58, yeast: 25, salt: 1.8, fat: 48 },
+        focaccia: { flour: 1000, water: 72, yeast: 1.2, salt: 2.2, fat: 6 }
+      };
+
+      /* =========================================================
+         HELPERS
+         ========================================================= */
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
+      function escapeAttr(str) { return escapeHtml(str); }
+
+      /* =========================================================
+         INIT & EVENTS
+         ========================================================= */
+      function init() {
+        // Theme
+        const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        $('#btn-theme').onclick = () => {
+          const cur = document.documentElement.getAttribute('data-theme');
+          const next = cur === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          localStorage.setItem(THEME_KEY, next);
+        };
+
+        // Reading Progress
+        window.addEventListener('scroll', () => {
+          const h = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = h > 0 ? (window.scrollY / h) * 100 : 0;
+          $('#reading-progress').style.width = `${Math.min(100, Math.max(0, pct))}%`;
+        }, { passive: true });
+
+        // Scroll Reveal
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, { threshold: 0.12 });
+        $$('.reveal').forEach(el => io.observe(el));
+
+        // Search & Sort & Refresh
+        $('#search-input').addEventListener('input', (e) => {
+          state.search = e.target.value;
+          state.visibleCount = 9;
+          filterAndRenderRecipes();
+        });
+        $('#sort-select').addEventListener('change', (e) => {
+          state.sort = e.target.value;
+          filterAndRenderRecipes();
+        });
+        $('#btn-load-more').onclick = () => {
+          state.visibleCount += 9;
+          filterAndRenderRecipes();
+        };
+        $('#btn-refresh').onclick = () => fetchLiveBlogFeed(true);
+        $('#btn-sync-header').onclick = () => fetchLiveBlogFeed(true);
+
+        // Import JSON Modal
+        $('#btn-open-import').onclick = () => { $('#import-overlay').classList.add('open'); document.body.style.overflow = 'hidden'; };
+        $('#imp-close').onclick = $('#imp-cancel').onclick = closeAllOverlays;
+        $('#imp-apply').onclick = () => {
+          try {
+            const raw = JSON.parse($('#imp-textarea').value.trim());
+            const posts = parseBloggerFeed(raw);
+            if (!posts.length) throw new Error('Vuoto');
+            localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), posts }));
+            applyPosts(posts, false);
+            closeAllOverlays();
+            toast(`Importate ${posts.length} ricette originali!`);
+          } catch (_) {
+            toast('JSON non valido. Verifica il formato del feed Blogger.');
+          }
+        };
+
+        // Recipe Modal Events
+        $('#m-close').onclick = closeAllOverlays;
+        $('#recipe-overlay').onclick = (e) => { if (e.target.id === 'recipe-overlay') closeAllOverlays(); };
+        $('#lightbox-overlay').onclick = (e) => { if (e.target.id === 'lightbox-overlay') closeAllOverlays(); };
+        $('#lb-close').onclick = closeAllOverlays;
+        $$('.modal-tabs .tab-btn').forEach(b => b.onclick = () => switchModalTab(b.dataset.tab));
+        $$('.scale-btn').forEach(b => {
+          b.onclick = () => {
+            state.scale = parseFloat(b.dataset.scale);
+            $$('.scale-btn').forEach(x => x.classList.remove('active'));
+            b.classList.add('active');
+            renderModalIngredients();
+          };
+        });
+        $('#m-fav').onclick = () => state.activePost && toggleFav(state.activePost.id);
+        $('#m-print').onclick = () => window.print();
+        $('#m-copy').onclick = () => {
+          if (!state.activePost) return;
+          navigator.clipboard?.writeText(state.activePost.url).then(() => toast('Link ricetta copiato negli appunti!'));
+        };
+        $('#m-add-shop').onclick = () => {
+          if (!state.activePost) return;
+          const unchecked = $$('#m-ingredients .ing-item:not(.checked) label').map(l => l.textContent.trim());
+          if (!unchecked.length) return toast('Tutti gli ingredienti sono già spuntati!');
+          unchecked.forEach(text => {
+            if (!state.shop.some(s => s.text === text)) state.shop.push({ text, done: false });
+          });
+          saveStorage();
+          toast(`Aggiunti ${unchecked.length} ingredienti alla lista della spesa`);
+        };
+
+        // Timer controls
+        $('#timer-toggle').onclick = () => {
+          state.timer.paused = !state.timer.paused;
+          $('#timer-toggle').textContent = state.timer.paused ? 'Riprendi' : 'Pausa';
+        };
+        $('#timer-stop').onclick = () => {
+          clearInterval(state.timer.id);
+          $('#active-timer-bar').style.display = 'none';
+        };
+
+        // Drawer
+        $('#btn-drawer').onclick = () => {
+          renderDrawer();
+          $('#drawer').classList.add('open');
+          $('#drawer-backdrop').classList.add('open');
+        };
+        $('#drawer-close').onclick = $('#drawer-backdrop').onclick = closeAllOverlays;
+        $$('[data-dtab]').forEach(b => {
+          b.onclick = () => {
+            state.drawerTab = b.dataset.dtab;
+            $$('[data-dtab]').forEach(x => x.classList.toggle('active', x === b));
+            renderDrawer();
+          };
+        });
+
+        // Calculators
+        $('#sf-base').addEventListener('input', calcSferificazione);
+        $('#sf-bath').addEventListener('input', calcSferificazione);
+        ['#bk-flour', '#bk-water', '#bk-yeast', '#bk-salt', '#bk-fat'].forEach(sel => {
+          $(sel).addEventListener('input', calcBakers);
+        });
+        $$('[data-preset]').forEach(btn => {
+          btn.onclick = () => {
+            const p = BAKER_PRESETS[btn.dataset.preset];
+            $('#bk-flour').value = p.flour;
+            $('#bk-water').value = p.water;
+            $('#bk-yeast').value = p.yeast;
+            $('#bk-salt').value = p.salt;
+            $('#bk-fat').value = p.fat;
+            $$('[data-preset]').forEach(x => x.classList.remove('active'));
+            btn.classList.add('active');
+            calcBakers();
+          };
+        });
+        calcSferificazione();
+        calcBakers();
+
+        // Forms
+        $('#collab-form').onsubmit = (e) => {
+          e.preventDefault();
+          if (!$('#cf-name').value.trim() || !$('#cf-email').value.includes('@') || !$('#cf-msg').value.trim()) {
+            return toast('Compila correttamente tutti i campi.');
+          }
+          e.target.reset();
+          toast('Richiesta inviata! Marco ti risponderà al più presto.');
+        };
+        $('#news-form').onsubmit = (e) => {
+          e.preventDefault();
+          if (!$('#nf-email').value.includes('@')) return toast('Inserisci un indirizzo email valido.');
+          e.target.reset();
+          toast('Iscrizione confermata agli Appunti dal Laboratorio!');
+        };
+
+        // Keyboard Esc
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAllOverlays(); });
+
+        updateDrawerBadge();
+        fetchLiveBlogFeed(false);
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
